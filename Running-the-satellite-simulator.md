@@ -29,6 +29,8 @@ In the second terminal instance, execute the following command to run the comm.p
 python3 comm.py
 ```
 
+You will then be prompted by the program as to whether you want to connect to the satellite or the simulator. Enter `Y` or `y` to connect to the simulator.
+
 The comm.py module executes for 10 minutes as defined [here](https://github.com/AlbertaSat/ex2_ground_station_website/blob/5a975e3931701b3dce89b2cc7bb3e58e5411f0fb/comm.py#L142) so if you plan on using it for a longer period of time, you can modify this line accordingly or re-run it thereafter.
 
 ## Run the Web Application
