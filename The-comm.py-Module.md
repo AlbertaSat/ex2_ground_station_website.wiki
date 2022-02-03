@@ -12,15 +12,6 @@ To extend the comm.py module, there are 4 files of interest in the root director
 Acts a loop for constantly checking commands sent by an operator in the communications table, and sending them to a socket.  
 If no function is defined for that command, the command string will be sent by default.
 
-### [gs_commands.py](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/gs_commands.py)
-_Note that this module is not used in the current implementation of comm.py - integration of this module needs to be tested and then incorporated..._
-
-Additional functionality for commands can be implemented here. The return value is what is to be sent, or None if nothing is to be sent.
-
-Defined functions must be added to the gs_commands dictionary, with the command string as the key, and the function as the value, in order for comm.py to interpret commands properly.
-
-Handling satellite responses is also implemented here, through the function handle_response(). By default the satellite response is posted to the communication table. **When this module is integrated, this functionality must be modified to update the `is_queued` value of the communication that was sent upon a successful response.**
-
 ### [automation.py](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/automation.py)
 This module posts the commands in [automation.txt](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/automation.txt) (a file with commands separated by newlines) to the communications table with an `is_queued` value of `true` and a `receiver` value of `'comm'`, which will result in them being sent to the satellite by comm.py during its next polling iteration.
 
