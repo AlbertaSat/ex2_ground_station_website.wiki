@@ -9,11 +9,13 @@ First open three terminal instances to the location where you cloned the ex2_gro
 In each terminal instance, set the required environment variables for the web application using:
 
 ```
-[unix-like OS terminal] export PYTHONPATH=.
-[unix-like OS terminal] source ./env.sh
+[unix-like OS] export PYTHONPATH=.
+[unix-like OS] source ./env.sh
+[windows] set PYTHONPATH=.
+[windows] env.sh
 ```
 
-_Note if you are on windows you will have to use a command like `set` in place of `export`. Additionally, `source ./env.sh` will likely not work so you may need to open the run and run the commands one by one (keeping the prior sentence in mind)._
+_Note if you are on windows you will have to use a command like `set` in place of `export`. Additionally, `source ./env.sh` likely will not work so you may need to open the env.sh file and run the commands line by line (keeping the prior sentence in mind)._
 
 Next in one of the terminal instances, create a python virtual environment using:
 
@@ -26,9 +28,8 @@ _If the above command does not work, see the official virtual environment docume
 Activate the python virtual environment:
 
 ```
-[unix-like OS terminal] source venv/bin/activate
-[windows command prompt] venv\Scripts\activate.bat
-[windows powershell] venv\Scripts\Activate.ps1
+[unix-like OS] source venv/bin/activate
+[windows] venv\Scripts\activate.bat
 ```
 
 Install the required pip packages:
@@ -42,9 +43,8 @@ Install the required pip packages:
 In the first terminal instance, activate the python virtual environment:
 
 ```
-[unix-like OS terminal] source venv/bin/activate
-[windows command prompt] venv\Scripts\activate.bat
-[windows powershell] venv\Scripts\Activate.ps1
+[unix-like OS] source venv/bin/activate
+[windows] venv\Scripts\activate.bat
 ```
 
 Then execute the following command to run the satellite simulator:
@@ -59,9 +59,8 @@ The satellite simulator executes for 10 minutes as defined [here](https://github
 In the second terminal instance, activate the python virtual environment:
 
 ```
-[unix-like OS terminal] source venv/bin/activate
-[windows command prompt] venv\Scripts\activate.bat
-[windows powershell] venv\Scripts\Activate.ps1
+[unix-like OS] source venv/bin/activate
+[windows] venv\Scripts\activate.bat
 ```
 
 Then execute the following command to run the comm.py module:
