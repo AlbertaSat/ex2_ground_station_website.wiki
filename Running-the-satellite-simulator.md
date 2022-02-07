@@ -4,29 +4,70 @@ It is possible to simulate communication between the web application and the sat
 - the [web application](https://github.com/AlbertaSat/ex2_ground_station_website/tree/master/groundstation)
 
 ## Setup
-First open three terminal instances in the ex2_ground_station_website directory.
+First open three terminal instances to the location where you cloned the ex2_ground_station_website directory.
 
 In each terminal instance, set the required environment variables for the web application using:
 
-```bash
-export PYTHONPATH=.
-./env.sh
+```
+[unix-like OS terminal] export PYTHONPATH=.
+[unix-like OS terminal] source ./env.sh
+```
+
+_Note if you are on windows you will have to use a command like `set` in place of `export`. Additionally, `source ./env.sh` will likely not work so you may need to open the run and run the commands one by one (keeping the prior sentence in mind)._
+
+Next in one of the terminal instances, create a python virtual environment using:
+
+```
+[all] python3 -m venv venv
+```
+
+_If the above command does not work, see the official virtual environment documentation and set up steps [here](https://docs.python.org/3/library/venv.html)._
+
+Activate the python virtual environment:
+
+```
+[unix-like OS terminal] source venv/bin/activate
+[windows command prompt] venv\Scripts\activate.bat
+[windows powershell] venv\Scripts\Activate.ps1
+```
+
+Install the required pip packages:
+
+```
+[all] python3 -m pip install -r requirements.txt
 ```
 
 ## Start the Satellite Simulator
-In the first terminal instance, execute the following command to run the satellite simulator:
 
-```bash
-python3 satellite_simulator/sat_server.py
+In the first terminal instance, activate the python virtual environment:
+
+```
+[unix-like OS terminal] source venv/bin/activate
+[windows command prompt] venv\Scripts\activate.bat
+[windows powershell] venv\Scripts\Activate.ps1
+```
+
+Then execute the following command to run the satellite simulator:
+
+```
+[all] python3 satellite_simulator/sat_server.py
 ```
 
 The satellite simulator executes for 10 minutes as defined [here](https://github.com/AlbertaSat/ex2_ground_station_website/blob/5a975e3931701b3dce89b2cc7bb3e58e5411f0fb/satellite_simulator/sat_server.py#L37) so if you plan on using it for a longer period of time, you can modify this line accordingly or re-run it thereafter.
 
 ## Start the comm.py Module
-In the second terminal instance, execute the following command to run the comm.py module:
+In the second terminal instance, activate the python virtual environment:
 
-```bash
-python3 comm.py
+```
+[unix-like OS terminal] source venv/bin/activate
+[windows command prompt] venv\Scripts\activate.bat
+[windows powershell] venv\Scripts\Activate.ps1
+```
+
+Then execute the following command to run the comm.py module:
+
+```
+[all] python3 comm.py
 ```
 
 You will then be prompted by the program as to whether you want to connect to the satellite or the simulator. Enter `Y` or `y` followed by enter to connect to the simulator.
