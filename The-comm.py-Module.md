@@ -9,8 +9,7 @@ While the comm.py module runs, it polls the `communications` table of the databa
 To extend the comm.py module, there are 4 files of interest in the root directory of the project:
 
 ### [comm.py](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/comm.py)
-Acts a loop for constantly checking commands sent by an operator in the communications table, and sending them to a socket.  
-If no function is defined for that command, the command string will be sent by default.
+Acts a loop for constantly checking commands sent by an operator in the communications table, and sending them to a socket.
 
 ### [automation.py](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/automation.py)
 This module posts the commands in [automation.txt](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/automation.txt) (a file with commands separated by newlines) to the communications table with an `is_queued` value of `true` and a `receiver` value of `'comm'`, which will result in them being sent to the satellite by comm.py during its next polling iteration.
