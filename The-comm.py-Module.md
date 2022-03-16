@@ -16,5 +16,7 @@ This module posts the commands in [automation.txt](https://github.com/AlbertaSat
 
 The script then loads the next passover time, and utlizes the linux `at` program to schedule the next time automation will run. You will need to install `at`, which can be done with `sudo apt-get install at` on Ubuntu.
 
+If there are no new passover times left in the database, the script grabs the TLE from the most recent housekeeping data and parses the TLE using the python package [pyorbital](https://github.com/pytroll/pyorbital). Acquisition of Signal (AOS) times for passovers in the next 24 hours are calculated using [`get_next_passes()`](https://github.com/pytroll/pyorbital/blob/main/pyorbital/orbital.py#L332) and those passovers are then added to the database.
+
 ### [seed_passover.sh](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/seed_passover.sh)
 Run this script to schedule automation.py to run at the next passover time. Only necessary to run if no automation is scheduled (ie. passovers have ran out, or for initially setting up automation).
