@@ -1,5 +1,16 @@
 The [comm.py](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/comm.py) module is the main point of interaction between this application and the satellite. It acts a client to both, and interprets commands sent from the operator to the satellite, and also interprets telemetry sent from the satellite. 
 
+## Usage
+First, run `source ./env.sh` to set the necessary environment variables.
+
+To use the website's satellite simulator with comm.py, run `python3 comm.py` and type `Y` when prompted.
+
+To use the website with ground station software, run `python3 comm.py -I [interface]` and type `n` when prompted. This will let the website communicate with ground station software, which communicates with the satellite.
+- **NOTE**: libcsp in this repo must be built before running comm.py with ground station software
+- You can use the same command line options as you would in ex2_ground_station_software
+    - Example: Running `python3 comm.py -I uart -d /dev/ttyUSB0` will enable let you communicate via UART.
+- You can also run `python3 comm.py -I dummy` to enable integration with software while using its dummy responses if you don't have a dev board.
+
 ## Behaviour
 While the comm.py module runs, it polls the `communications` table of the database that the web application runs on every 5 seconds (this time interval may be changed in the future). See [here](https://github.com/AlbertaSat/ex2_ground_station_website/blob/5a975e3931701b3dce89b2cc7bb3e58e5411f0fb/comm.py#L136) for the line of code that sets this value. Each poll, the comm.py module will execute a query to check whether there are any communications where `is_queued==true && receiver=='comm'`. If there are, it will send these commands to the satellite and,
 - If the response is received successfully, the response is logged and the `is_queued` value of the communication object that was sent to the satellite will changed to `false` denoting that it has successfully completed
