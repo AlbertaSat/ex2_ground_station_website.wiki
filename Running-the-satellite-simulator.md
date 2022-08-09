@@ -1,3 +1,13 @@
+# IMPORTANT
+The **satellite simulator is out-of-date** and lacks feature parity with ex2_ground_staion_software (which will be used to communicate with the actual satellite). Features such as flight schedules and running commands imported from ex2_ground_station_software are unavailable in the satellite simulator.
+
+To simulate command responses, please [follow the instructions here](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/INSTALL.md#command-responses) on running comm.py with ex2_ground_station_software and enabling its dummy responses, which allows you to fake communications with a satellite.
+
+Found below are instructions for running the satellite simulator, should you wish to still do so.
+
+***
+
+
 It is possible to simulate communication between the web application and the satellite using the following modules:
 - the [comm.py module](https://github.com/AlbertaSat/ex2_ground_station_website/blob/master/comm.py)
 - the [satellite simulator module](https://github.com/AlbertaSat/ex2_ground_station_website/tree/master/satellite_simulator)
