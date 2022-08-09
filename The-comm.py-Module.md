@@ -6,7 +6,7 @@ First, run `source ./env.sh` to set the necessary environment variables.
 To use the website's satellite simulator with comm.py, run `python3 comm.py` and type `Y` when prompted.
 
 To use the website with ground station software, run `python3 comm.py -I [interface]` and type `n` when prompted. This will let the website communicate with ground station software, which communicates with the satellite.
-- **NOTE**: libcsp in this repo must be built before running comm.py with ground station software
+- **NOTE**: libcsp in this repo must be built before running comm.py with ground station software. This can be done by running `./build-libcsp.sh` inside the website's docker container.
 - You can use the same command line options as you would in ex2_ground_station_software
     - Example: Running `python3 comm.py -I uart -d /dev/ttyUSB0` will enable let you communicate via UART.
 - You can also run `python3 comm.py -I dummy` to enable integration with software while using its dummy responses if you don't have a dev board.
